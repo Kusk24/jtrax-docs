@@ -1,6 +1,6 @@
 # Backups with Litestream
 
-**Date:** 2026-10-15 · **Environment:** production
+**Date:** 2026-10-15 · **Updated:** 2026-12-09 · **Environment:** production
 
 ## What this covers
 
@@ -22,7 +22,28 @@ The repo side is `jtrax-backend` PR #117:
 Tested locally on 2026-10-15 with Litestream 0.5.17, replicating to a folder
 against a running backend. An account created after replication started was in
 the restored copy, and the script printed `ok — 84 migrations, 6 accounts`.
-**None of the steps below have been run on the box yet.**
+**Running on `jtrax-prod` since 2026-12-09.** The steps below were followed, with
+three differences:
+
+- **The config and restore check came from `main`.** The server's
+  `~/apps/jtrax-backend` checkout is from September, because deploys copy only
+  the binary. So `/etc/litestream.yml` and `~/bin/jtrax-restore-check.sh` were
+  copied from `origin/main` rather than from that checkout. Run the check from
+  `~/bin`, not from the path in step 8.
+- **The keys never passed through a chat.** The IAM user is
+  `jtrax-litestream`, limited to the bucket. Its access key went from the
+  downloaded `.csv` straight into `/etc/litestream.env` (root, 600) through a
+  pipe, never printed.
+- **Replication began on an empty database.** It started right after the
+  production database was cleared for go-live
+  ([[production-reset-for-go-live]]), so no test data was ever replicated.
+
+First run: `snapshot complete` within a second, and the restore check printed
+`restore-check: ok — 86 migrations, 1 accounts`. Step 9 (the reboot test) was
+done the same night. It was the box's first reboot since 2026-09-16. SSH was
+back in about 15 seconds, all three pm2 apps came back on their own, Litestream
+logged `replicating to` within 5 seconds of boot, and a fresh restore check
+printed `ok — 86 migrations, 4 accounts`.
 
 ## Steps
 
