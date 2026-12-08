@@ -54,7 +54,8 @@ a school app used in bursts that is the opposite of comfortable.
 ## Consequences
 
 **Easy now.** Local development is untouched — `go run ./cmd/server` still uses
-a local file and seeds itself. `DATABASE_URL` picks the driver
+a local file and seeds itself. (Since 2026-12-09 the seed needs `JTRAX_SEED=1`
+on a local file too; see [[production-reset-for-go-live]].) `DATABASE_URL` picks the driver
 (`internal/db/db.go:36`). Migrations are applied one statement at a time on
 *both* drivers, so the local test suite exercises the same code path deployment
 uses (`internal/db/statements.go`).

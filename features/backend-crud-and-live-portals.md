@@ -29,8 +29,9 @@ refactor). Architecture rationale: [[0004-sqlite-and-generic-crud-backend]].
   Penny/Uri (Students), Ms. Serene (Teacher), admin account, classes,
   packages, payments, Wellington tournament. All seeded accounts share
   `db.DevPassword` (local databases only — see
-  [[public-url-forced-two-security-fixes]]). Runs on empty DB only.
-- Dev: `PORT=8790 go run ./cmd/server` (8080 is taken on the dev machine);
+  [[public-url-forced-two-security-fixes]]). Runs on empty DB only, and only
+  with `JTRAX_SEED=1`.
+- Dev: `PORT=8790 JTRAX_SEED=1 go run ./cmd/server` (8080 is taken on the dev machine);
   DB file via `JTRAX_DB`. Reading the SQLite file with another tool while
   the server runs shows stale pre-WAL state — query through the API instead.
 

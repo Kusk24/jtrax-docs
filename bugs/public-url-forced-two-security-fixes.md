@@ -38,7 +38,9 @@ only runs locally.
 - `cmd/server/main.go` — `seedConfig` decides whether to seed. A remote DSN
   must opt in with `JTRAX_SEED=1` *and* supply `JTRAX_SEED_PASSWORD`; passing
   the published dev password to a remote database is a startup error. A local
-  file still seeds itself so a fresh clone is usable.
+  file still seeds itself so a fresh clone is usable. *Superseded 2026-12-09:*
+  production runs on a local file, so a local file now needs `JTRAX_SEED=1`
+  too (see [[production-reset-for-go-live]]).
 - `internal/db/seed.go` — `Seed` takes the password as an argument instead of
   hardcoding it. The constant survives as `db.DevPassword`, documented as
   local-only.
